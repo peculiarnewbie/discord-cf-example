@@ -1,0 +1,32 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "discord-cf-example",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-01-01",
+	"vars": {
+		"ALLOW_SIMULATE": "false"
+	},
+	// Secret: DISCORD_BOT_TOKEN (set via `wrangler secret put DISCORD_BOT_TOKEN`
+	// or in `.dev.vars` for local dev).
+	"triggers": {
+		// Watchdog: wakes the Durable Object if it was evicted or restarted.
+		"crons": ["* * * * *"]
+	},
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "DISCORD_GATEWAY",
+				"class_name": "DiscordGatewayDO"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": ["DiscordGatewayDO"]
+		}
+	],
+	"observability": {
+		"enabled": true
+	}
+}
