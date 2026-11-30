@@ -4,15 +4,18 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"dev": "wrangler dev",
-		"deploy": "wrangler deploy",
+		"dev": "cf dev",
+		"build": "cf build",
+		"deploy": "cf deploy",
+		"deploy:dry-run": "cf deploy --dry-run",
+		"types": "cf workers types",
 		"check": "tsc --noEmit",
-		"test": "bun test",
-		"cf-typegen": "wrangler types"
+		"test": "bun test"
 	},
 	"devDependencies": {
 		"@cloudflare/workers-types": "^4.20260301.0",
 		"@types/bun": "latest",
+		"cf": "1.0.0-rc.6",
 		"typescript": "^5.8.2",
 		"wrangler": "^4.70.0"
 	}
